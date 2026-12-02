@@ -1,0 +1,48 @@
+name: Update profile stats
+
+# Total stars used to come from a third-party counter that intermittently
+# answered 0. This counts them from the GitHub API once a day and commits a
+# shields.io endpoint file, so the badge only depends on raw.githubusercontent.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Count stars across public, non-fork repositories
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          stars=$(gh api --paginate 'users/micode-ai/repos?per_page=100&type=owner' \
+            --jq '.[] | select(.fork | not) | .stargazers_count' | awk '{s+=$1} END {print s+0}')
+          # Never overwrite a real number with a zero from a bad API answer.
+          if [ "$stars" -le 0 ]; then
+            echo "API returned $stars stars — keeping the previous value."
+            exit 0
+          fi
+          printf '{"schemaVersion":1,"label":"Total stars","message":"★ %s","color":"1f6feb","labelColor":"161b22","namedLogo":"github","logoColor":"white","style":"flat-square"}\n' "$stars" > assets/stars.json
+          echo "Total stars: $stars"
+
+      - name: Commit if changed
+        shell: bash
+        run: |
+          git add assets/stars.json
+          if git diff --cached --quiet -- assets/stars.json; then
+            echo "Unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update profile stats"
+          git push

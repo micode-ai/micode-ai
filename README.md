@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://github.com/micode-ai?tab=repositories&sort=stargazers">
     <img
-      src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github-star-counter.workers.dev%2Fuser%2Fmicode-ai&query=%24.stars&label=Total%20stars&prefix=%E2%98%85%20&labelColor=161b22&color=1f6feb&style=flat-square&logo=github&logoColor=white"
+      src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmicode-ai%2Fmicode-ai%2Fmain%2Fassets%2Fstars.json"
       alt="Total stars across all public repositories"
     />
   </a>
@@ -26,11 +26,17 @@
       alt="Followers"
     />
   </a>
-  <img
-    src="https://komarev.com/ghpvc/?username=micode-ai&label=Profile+views&color=1f6feb&style=flat-square"
-    alt="Profile views"
-  />
 </p>
+
+### ◆ About
+
+I build enterprise software and the AI that runs inside it. For 18+ years that meant Java/Spring
+and Angular systems for business; today most of my work is LLM agents, RAG and tool-calling wired
+into products people actually use — the ones below are mine, built and run end to end.
+
+- **Ship to production, not to a demo** — CI/CD, monitoring, encrypted backups and release notes from day one
+- **AI with guardrails** — the model proposes, deterministic code decides, the user confirms
+- **Own the whole stack** — data model, API, mobile and web clients, infrastructure and support
 
 ### ◇ Tech Stack
 
@@ -79,7 +85,12 @@ Personal finance app with voice input, receipt scanning and intelligent expense 
   </a>
 </p>
 
-<sub><a href="https://www.ai-budget.pl">ai-budget.pl</a> · <a href="https://play.google.com/store/apps/details?id=com.budget.assistant">Google Play</a></sub>
+<p>
+  <a href="https://github.com/micode-ai/ai-budget-assistant/releases"><img src="https://img.shields.io/github/v/release/micode-ai/ai-budget-assistant?style=flat-square&label=release&labelColor=161b22&color=30363D" alt="Latest release" /></a>
+  <img src="https://img.shields.io/github/last-commit/micode-ai/ai-budget-assistant/development?style=flat-square&label=last%20commit&labelColor=161b22&color=30363D" alt="Last commit" />
+</p>
+
+<sub><a href="https://www.ai-budget.pl">ai-budget.pl</a> · <a href="https://play.google.com/store/apps/details?id=com.budget.assistant">Google Play</a> · <a href="https://app.ai-budget.pl">Web app</a></sub>
 
 </td>
 
@@ -162,6 +173,7 @@ Angular component library that embeds an Open WebUI chat into any app — stream
   <img src="https://img.shields.io/badge/Angular-30363D?style=flat-square" alt="Angular">
   <img src="https://img.shields.io/badge/TypeScript-30363D?style=flat-square" alt="TypeScript">
   <img src="https://img.shields.io/npm/v/ngx-open-web-ui-chat?style=flat-square&label=npm&labelColor=30363D&color=30363D" alt="npm version">
+  <img src="https://img.shields.io/npm/dm/ngx-open-web-ui-chat?style=flat-square&label=downloads&labelColor=30363D&color=30363D" alt="npm downloads per month">
   <a href="https://github.com/micode-ai/ngx-open-web-ui-chat">
     <img align="right" height="18" src="https://img.shields.io/github/stars/micode-ai/ngx-open-web-ui-chat?style=flat&label=%E2%98%85&labelColor=161b22&color=1f6feb" alt="ngx-open-web-ui-chat stars" />
   </a>
@@ -195,6 +207,19 @@ Voice-first construction site journal for small crews — Telegram bot capture, 
 
 </table>
 
+### ◆ Under the hood: AI Budget Assistant
+
+One developer, one codebase, shipped continuously since February 2026:
+
+| | |
+|---|---|
+| **Scope** | Android app + web app + REST API + admin dashboard + Telegram, WhatsApp and Slack bots |
+| **Delivery** | 50+ tagged releases, every push deployed to production behind health checks |
+| **AI** | Function-calling assistant with a confirm-before-write flow, receipt OCR, voice input, a read-only MCP connector |
+| **Data** | Offline-first sync (SQLite ↔ PostgreSQL), optional end-to-end encryption, nightly encrypted backups |
+| **Reach** | 11 interface languages, 15 currencies, in-app and public help center generated from one source |
+| **Stack** | NestJS · Prisma · PostgreSQL · Redis · Expo / React Native · Next.js · Docker · GitHub Actions |
+
 ### ◈ Services
 
 - **Custom software development** — systems in Java/Spring Boot and Angular, from requirements to deployment
@@ -207,14 +232,6 @@ Voice-first construction site journal for small crews — Telegram bot capture, 
 </p>
 
 ### ◫ Development Metrics
-
-<p align="center">
-  <img
-    src="./assets/discussion-impact.svg"
-    width="720"
-    alt="GitHub Discussions impact — accepted answers, upvotes and top repositories"
-  />
-</p>
 
 <p align="center">
   <img
